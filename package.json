@@ -1,0 +1,31 @@
+{
+  "name": "tableturn-teammate",
+  "version": "1.0.0",
+  "description": "TableTurn Backend Application",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neomadabre1110/TableTurn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/neomadabre1110/TableTurn/issues"
+  },
+  "homepage": "https://github.com/neomadabre1110/TableTurn#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
