@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// BRAND
+model Brand {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String
+  slug      String
+  color     String?
+
+  menuItems MenuItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, slug])
+  @@index([companyId])
+}
+
+// MENU ITEM
+model MenuItem {
+  id              String   @id @default(cuid())
+  companyId       String
+  brandId         String
+  sku             String
+  name            String
+  description     String?
+  packagingCode   String?
+  dietaryType     String?
+  prepTimeMinutes Int?
+  isLive          Boolean  @default(false)
+
+  brand        Brand             @relation(fields: [brandId], references: [id])
+  bases        MenuItemBase[]
+  outletPrices OutletPrice[]
+  timeSlots    TimeSlot[]
+  choiceGroups MenuChoiceGroup[]
+  portions     Portion[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, sku])
+  @@index([companyId, brandId])
+  @@index([name])
+}
+
+// BASE PREPARATION
+model BasePreparation {
+  id        String  @id @default(cuid())
+  companyId String
+  name      String
+  stationId String
+  isVeg     Boolean?
+
+  menuItems MenuItemBase[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([companyId, name])
+  @@index([companyId, stationId])
+}
+
+// MENU ITEM - BASE RELATION
+model MenuItemBase {
+  id                String @id @default(cuid())
+  menuItemId        String
+  basePreparationId String
+
+  menuItem        MenuItem        @relation(fields: [menuItemId], references: [id])
+  basePreparation BasePreparation @relation(fields: [basePreparationId], references: [id])
+
+  @@unique([menuItemId, basePreparationId])
+}
+
+// OUTLET PRICING
+model OutletPrice {
+  id           String   @id @default(cuid())
+  menuItemId   String
+  outletId     String
+  ownSitePrice Decimal? @db.Decimal(10, 2)
+  appPrice     Decimal? @db.Decimal(10, 2)
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([menuItemId, outletId])
+  @@index([outletId])
+}
+
+// MENU AVAILABILITY
+model TimeSlot {
+  id         String  @id @default(cuid())
+  menuItemId String
+  dayOfWeek  Int?
+  startTime  String
+  endTime    String
+  isActive   Boolean @default(true)
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@index([menuItemId])
+}
+
+// CUSTOMER CHOICE GROUP
+model MenuChoiceGroup {
+  id         String  @id @default(cuid())
+  menuItemId String
+  name       String
+  isRequired Boolean @default(false)
+  minSelect  Int     @default(0)
+  maxSelect  Int     @default(1)
+
+  menuItem MenuItem          @relation(fields: [menuItemId], references: [id])
+  options  MenuChoiceOption[]
+}
+
+// CUSTOMER CHOICE OPTIONS
+model MenuChoiceOption {
+  id              String   @id @default(cuid())
+  choiceGroupId   String
+  name            String
+  priceAdjustment Decimal? @db.Decimal(10, 2)
+  isAvailable     Boolean  @default(true)
+
+  choiceGroup MenuChoiceGroup @relation(fields: [choiceGroupId], references: [id])
+
+  @@index([choiceGroupId])
+}
+
+// PORTION SIZES
+model Portion {
+  id              String   @id @default(cuid())
+  menuItemId      String
+  name            String
+  priceAdjustment Decimal? @db.Decimal(10, 2)
+  isAvailable     Boolean  @default(true)
+
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@unique([menuItemId, name])
+}
