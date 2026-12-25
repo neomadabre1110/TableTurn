@@ -3,6 +3,7 @@ import cors from "cors";
 import "dotenv/config";
 
 import { prisma } from "./config/prisma";
+
 import menuRoutes from "./routes/menu.routes";
 import basePreparationRoutes from "./routes/base-preparation.routes";
 import menuItemBaseRoutes from "./routes/menu-item-base.routes";
@@ -17,9 +18,8 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use("/api/menu", menuRoutes);
-app.use("/api/base-preparations", basePreparationRoutes);
-app.use("/api/menu-item-bases", menuItemBaseRoutes);
+
+// API Routes
 app.use("/api/menu", menuRoutes);
 app.use("/api/base-preparations", basePreparationRoutes);
 app.use("/api/menu-item-bases", menuItemBaseRoutes);
@@ -28,7 +28,7 @@ app.use("/api/time-slots", timeSlotRoutes);
 app.use("/api/menu-choices", menuChoiceRoutes);
 app.use("/api/portions", portionRoutes);
 
-// Health check
+// Health Check
 app.get("/health", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
@@ -48,7 +48,7 @@ app.get("/health", async (_req, res) => {
   }
 });
 
-// Start server
+// Start Server
 app.listen(PORT, () => {
   console.log(`TableTurn API running at http://localhost:${PORT}`);
 });
