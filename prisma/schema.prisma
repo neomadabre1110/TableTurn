@@ -26,16 +26,22 @@ model Brand {
 
 // MENU ITEM
 model MenuItem {
-  id              String   @id @default(cuid())
-  companyId       String
-  brandId         String
-  sku             String
-  name            String
-  description     String?
-  packagingCode   String?
-  dietaryType     String?
-  prepTimeMinutes Int?
-  isLive          Boolean  @default(false)
+  id                  String   @id @default(cuid())
+  companyId           String
+  brandId             String
+  sku                 String
+  name                String
+  description         String?
+  packagingCode       String?
+  dietaryType         String?
+  prepTimeMinutes     Int?
+  rawPrepTime         String?
+  rawStation          String?
+  sourceSheet         String?
+  sourceRow           Int?
+  sourceOwnSitePrice  Decimal? @db.Decimal(10, 2)
+  sourceAppPrice      Decimal? @db.Decimal(10, 2)
+  isLive              Boolean  @default(false)
 
   brand        Brand             @relation(fields: [brandId], references: [id])
   bases        MenuItemBase[]
@@ -47,7 +53,7 @@ model MenuItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([companyId, sku])
+  @@unique([companyId, sourceSheet, sourceRow])
   @@index([companyId, brandId])
   @@index([name])
 }
@@ -59,6 +65,10 @@ model BasePreparation {
   name      String
   stationId String
   isVeg     Boolean?
+  batchSize String?
+  shelfLife String?
+  prepOwner String?
+  sourceRow Int?
 
   menuItems MenuItemBase[]
 
