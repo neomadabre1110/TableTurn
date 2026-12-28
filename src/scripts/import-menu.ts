@@ -64,12 +64,34 @@ function getPrice(value: string): string | null {
   return cleaned;
 }
 
-// Convert only unambiguous numeric preparation times.
+// Convert preparation times to minutes.
+// For ranges, use the higher value as instructed by the client.
 function getPrepMinutes(value: string): number | null {
-  const cleaned = value.trim();
+  const cleaned = value.trim().toLowerCase();
 
-  if (/^\d+$/.test(cleaned)) {
-    return Number(cleaned);
+  if (!cleaned) {
+    return null;
+  }
+
+  // Handle ranges such as 10-12.
+  const rangeMatch = cleaned.match(/^(\d+)\s*-\s*(\d+)\s*(?:m|min|mins|minutes?)?$/);
+
+  if (rangeMatch) {
+    return Math.max(Number(rangeMatch[1]), Number(rangeMatch[2]));
+  }
+
+  // Handle time format such as 0:12.
+  const timeMatch = cleaned.match(/^(\d+):(\d{1,2})$/);
+
+  if (timeMatch) {
+    return Number(timeMatch[1]) * 60 + Number(timeMatch[2]);
+  }
+
+  // Handle values such as 12, 12m, 12 min, and 15 mins.
+  const singleMatch = cleaned.match(/^(\d+)\s*(?:m|min|mins|minutes?)?$/);
+
+  if (singleMatch) {
+    return Number(singleMatch[1]);
   }
 
   return null;
