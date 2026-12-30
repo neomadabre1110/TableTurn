@@ -2,15 +2,19 @@ const express = require("express");
 
 const {
     createOrder,
-    updateOrderStatus
+    updateOrderStatus,
+    recoverMissedOrders,
+    recoverMissedUpdates
 } = require("../controllers/orderController");
 
 const router = express.Router();
 
-// Create a new order
 router.post("/", createOrder);
 
-// Update order status
+router.get("/recover", recoverMissedOrders);
+
+router.get("/recover-updates", recoverMissedUpdates);
+
 router.patch("/:id/status", updateOrderStatus);
 
 module.exports = router;
