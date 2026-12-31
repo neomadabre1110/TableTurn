@@ -160,3 +160,60 @@ model Portion {
 
   @@unique([menuItemId, name])
 }
+// ORDER
+model Order {
+  id          String   @id @default(cuid())
+  outletId    String
+  source      String
+  pricingType String
+  total       Decimal  @db.Decimal(10, 2)
+  status      String   @default("PENDING")
+
+  items   OrderItem[]
+  updates OrderUpdate[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([outletId, createdAt])
+  @@index([status])
+}
+
+// ORDER ITEMS
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  menuItemId String
+  name      String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(10, 2)
+  lineTotal Decimal @db.Decimal(10, 2)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([menuItemId])
+}
+
+// KITCHEN UPDATE EVENTS
+model OrderUpdate {
+  id            String   @id @default(cuid())
+  sequence      Int      @unique
+  orderId       String
+  event         String
+  status        String
+  orderSnapshot Json
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
+// SEQUENTIAL EVENT COUNTER
+model Counter {
+  id        String @id @default("kitchen_updates")
+  sequence  Int    @default(0)
+  updatedAt DateTime @updatedAt
+}

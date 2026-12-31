@@ -11,6 +11,7 @@ import outletPriceRoutes from "./routes/outlet-price.routes";
 import timeSlotRoutes from "./routes/time-slot.routes";
 import menuChoiceRoutes from "./routes/menu-choice.routes";
 import portionRoutes from "./routes/portion.routes";
+import orderRoutes from "./routes/order.routes";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -27,6 +28,7 @@ app.use("/api/outlet-prices", outletPriceRoutes);
 app.use("/api/time-slots", timeSlotRoutes);
 app.use("/api/menu-choices", menuChoiceRoutes);
 app.use("/api/portions", portionRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Health Check
 app.get("/health", async (_req, res) => {
