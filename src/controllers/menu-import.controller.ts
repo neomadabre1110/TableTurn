@@ -9,9 +9,12 @@ export const getMenuImportJobStatus = async (
   res: Response
 ) => {
   try {
-    const { jobId } = req.params;
+    const jobId = req.params.jobId;
 
-    if (!/^[a-zA-Z0-9_-]+$/.test(jobId)) {
+    if (
+      typeof jobId !== "string" ||
+      !/^[a-zA-Z0-9_-]+$/.test(jobId)
+    ) {
       return res.status(400).json({
         success: false,
         message: "Invalid job ID",
@@ -59,9 +62,12 @@ export const getMenuImportJobReport = async (
   res: Response
 ) => {
   try {
-    const { jobId } = req.params;
+    const jobId = req.params.jobId;
 
-    if (!/^[a-zA-Z0-9_-]+$/.test(jobId)) {
+    if (
+      typeof jobId !== "string" ||
+      !/^[a-zA-Z0-9_-]+$/.test(jobId)
+    ) {
       return res.status(400).json({
         success: false,
         message: "Invalid job ID",
