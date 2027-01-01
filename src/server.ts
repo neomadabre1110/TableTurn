@@ -13,6 +13,7 @@ import outletPriceRoutes from "./routes/outlet-price.routes";
 import timeSlotRoutes from "./routes/time-slot.routes";
 import menuChoiceRoutes from "./routes/menu-choice.routes";
 import portionRoutes from "./routes/portion.routes";
+import menuImportRoutes from "./routes/menu-import.routes";
 
 const app = express();
 const httpServer = createServer(app);
@@ -41,6 +42,7 @@ app.use("/api/outlet-prices", outletPriceRoutes);
 app.use("/api/time-slots", timeSlotRoutes);
 app.use("/api/menu-choices", menuChoiceRoutes);
 app.use("/api/portions", portionRoutes);
+app.use("/api/menu-import", menuImportRoutes);
 
 // Health Check
 app.get("/health", async (_req, res) => {
